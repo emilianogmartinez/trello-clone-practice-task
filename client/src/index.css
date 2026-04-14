@@ -2,7 +2,125 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Dark theme (default) */
+:root {
+  --bg-base: #0a0e1a;
+  --bg-surface: #111827;
+  --bg-elevated: #1a2236;
+  --bg-input: #0a0e1a;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-hover: #6366f1;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-placeholder: #475569;
+  --accent-indigo: #6366f1;
+  --accent-cyan: #22d3ee;
+  --glow-indigo: rgba(99, 102, 241, 0.15);
+  --glow-cyan: rgba(34, 211, 238, 0.1);
+  --card-bg: #1a2236;
+  --card-hover-border: rgba(99, 102, 241, 0.5);
+  --card-hover-shadow: 0 0 15px rgba(99, 102, 241, 0.15);
+  --dropdown-bg: #1a2236;
+  --hover-bg: rgba(255, 255, 255, 0.05);
+  --drag-over-bg: rgba(99, 102, 241, 0.1);
+  --progress-bg: #1e293b;
+  --checkbox-border: #475569;
+  --modal-backdrop: rgba(0, 0, 0, 0.6);
+  --btn-secondary-bg: rgba(255, 255, 255, 0.05);
+  --btn-secondary-border: rgba(255, 255, 255, 0.1);
+  --btn-secondary-text: #cbd5e1;
+  --ring-offset: #111827;
+  --delete-hover: rgba(255, 255, 255, 0.05);
+  --board-glow-opacity: 0.2;
+}
+
+/* Light theme */
+:root.light {
+  --bg-base: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f8fafc;
+  --bg-input: #ffffff;
+  --border-subtle: rgba(0, 0, 0, 0.1);
+  --border-hover: #6366f1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-placeholder: #94a3b8;
+  --accent-indigo: #6366f1;
+  --accent-cyan: #0891b2;
+  --glow-indigo: rgba(99, 102, 241, 0.08);
+  --glow-cyan: rgba(34, 211, 238, 0.05);
+  --card-bg: #ffffff;
+  --card-hover-border: rgba(99, 102, 241, 0.4);
+  --card-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --dropdown-bg: #ffffff;
+  --hover-bg: rgba(0, 0, 0, 0.04);
+  --drag-over-bg: rgba(99, 102, 241, 0.08);
+  --progress-bg: #e2e8f0;
+  --checkbox-border: #cbd5e1;
+  --modal-backdrop: rgba(0, 0, 0, 0.4);
+  --btn-secondary-bg: #f1f5f9;
+  --btn-secondary-border: rgba(0, 0, 0, 0.1);
+  --btn-secondary-text: #334155;
+  --ring-offset: #ffffff;
+  --delete-hover: rgba(0, 0, 0, 0.04);
+  --board-glow-opacity: 0.08;
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+:root.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+:root.light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Glow utility */
+.glow-indigo {
+  box-shadow: 0 0 20px var(--glow-indigo), 0 0 40px rgba(99, 102, 241, 0.05);
+}
+.glow-cyan {
+  box-shadow: 0 0 20px var(--glow-cyan);
+}
+
+/* Gradient text utility */
+.text-gradient {
+  background: linear-gradient(135deg, #818cf8, #22d3ee);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+:root.light .text-gradient {
+  background: linear-gradient(135deg, #4f46e5, #0891b2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Light theme shadow for cards */
+:root.light .glow-indigo {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(99, 102, 241, 0.1);
 }

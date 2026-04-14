@@ -16,9 +16,52 @@ export async function getBoards(req, res, next) {
     const boards = await prisma.board.findMany({
       where: { ownerId: req.userId },
       orderBy: { createdAt: 'desc' },
+      include: {
+        lists: {
+          select: {
+            id: true,
+            cards: {
+              select: { dueDate: true },
+            },
+          },
+        },
+      },
     });
 
-    res.json({ data: boards });
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const in5Days = new Date(today);
+    in5Days.setDate(in5Days.getDate() + 5);
+
+    const boardsWithStats = boards.map((board) => {
+      const allCards = board.lists.flatMap((list) => list.cards);
+      let overdue = 0;
+      let dueSoon = 0;
+
+      for (const card of allCards) {
+        if (card.dueDate) {
+          const due = new Date(card.dueDate);
+          if (due < today) {
+            overdue++;
+          } else if (due < in5Days) {
+            dueSoon++;
+          }
+        }
+      }
+
+      const { lists, ...boardData } = board;
+      return {
+        ...boardData,
+        stats: {
+          lists: board.lists.length,
+          totalCards: allCards.length,
+          overdue,
+          dueSoon,
+        },
+      };
+    });
+
+    res.json({ data: boardsWithStats });
   } catch (error) {
     next(error);
   }
